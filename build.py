@@ -26,6 +26,9 @@ SITE_URL = "https://iowaaeo.com"
 NAME = "Iowa AEO"
 EMAIL = "info@iowaaeo.com"
 PHONE = "(515) 690-6632"  # shows the phone pill in the header
+ADDRESS = {"street": "699 Walnut Street Suite 400", "city": "Des Moines", "region": "IA", "zip": "50309", "country": "US"}
+ADDRESS_LINE = f'{ADDRESS["street"]}, {ADDRESS["city"]}, {ADDRESS["region"]} {ADDRESS["zip"]}'
+MAPS_URL = "https://www.google.com/maps/search/?api=1&query=" + ADDRESS_LINE.replace(" ", "+").replace(",", "%2C")
 BOOKING_URL = ""      # e.g. a Calendly link - "Book a Call" goes to the contact form until set
 WEB3FORMS_KEY = "9d30dc0e-53df-46e9-8f84-d1cb44ea1039"
 HERO_VIDEO = "/assets/video/iowa-aeo-commercial.mp4"  # or a YouTube embed URL
@@ -99,7 +102,8 @@ ORG = {
                    "ChatGPT, Gemini, Perplexity, Claude and Google AI Overviews.",
     "areaServed": [{"@type": "City", "name": f"{h['name']}, Iowa"} for h in HUBS]
                   + [{"@type": "State", "name": "Iowa"}],
-    "address": {"@type": "PostalAddress", "addressRegion": "IA", "addressCountry": "US"},
+    "address": {"@type": "PostalAddress", "streetAddress": ADDRESS["street"], "addressLocality": ADDRESS["city"],
+                "addressRegion": ADDRESS["region"], "postalCode": ADDRESS["zip"], "addressCountry": ADDRESS["country"]},
     "knowsAbout": ["Answer Engine Optimization", "Generative Engine Optimization",
                    "AI search optimization", "Local SEO", "Structured data"],
 }
@@ -174,6 +178,7 @@ def footer():
 <p>Answer Engine Optimization for Iowa businesses. We help you get recommended by ChatGPT, Gemini, Perplexity, Claude and Google AI Overviews.</p>
 <a class="foot-mail" href="mailto:{EMAIL}">{icon("mail", 18)}{EMAIL}</a>
 {f'<a class="foot-mail" href="{tel(PHONE)}">{icon("phone", 18)}{PHONE}</a>' if PHONE else ""}
+<a class="foot-mail" href="{e(MAPS_URL)}" target="_blank" rel="noopener">{icon("pin", 18)}{ADDRESS_LINE}</a>
 </div>
 <div class="foot-links">
 <div><h3>Company</h3><a href="/about/">About</a><a href="/media-room/">Media Room</a><a href="/contact/">Contact</a><a href="/privacy/">Privacy</a></div>
@@ -669,6 +674,7 @@ def build_contact():
 <h1>Let's Get You {hl("Recommended")}</h1>
 <p class="hero-sub">Request a free AI visibility check, book a call, or just ask a question. We reply within one business day.</p>
 <div class="c-cards"><a class="c-card" href="mailto:{EMAIL}"><span class="b-ico">{icon("mail", 22)}</span><span><strong>Email</strong>{EMAIL}</span></a>{phone_card}{book_card}
+<a class="c-card" href="{e(MAPS_URL)}" target="_blank" rel="noopener"><span class="b-ico">{icon("pin", 22)}</span><span><strong>Office</strong>{ADDRESS_LINE}</span></a>
 <span class="c-card"><span class="b-ico">{icon("pin", 22)}</span><span><strong>Serving</strong>Des Moines · Cedar Rapids · Iowa City · Quad Cities</span></span></div>
 </div></section>'''
             + lead_form(source="Contact", dark=False))
@@ -711,6 +717,7 @@ def build_extras():
 > {NAME} is an Answer Engine Optimization (AEO) agency in Iowa. We help local businesses get recommended by AI assistants including ChatGPT, Google Gemini, Google AI Overviews, Perplexity, Claude and Microsoft Copilot.
 
 Contact: {EMAIL}{f' · {PHONE}' if PHONE else ''}
+Address: {ADDRESS_LINE}
 Service area: Iowa, focused on Des Moines, Cedar Rapids, Iowa City and the Quad Cities.
 
 ## Services
